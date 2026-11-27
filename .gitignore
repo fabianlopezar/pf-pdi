@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+
+# Datos personales, videos y artefactos generados localmente
+datos/videos/
+datos/uploads/
+datos/referencias/
+datos/historial/
+modelos/*.pth
+!modelos/modelo_movimientos.pth
+salidas/*.mp4
+salidas/*.log
+
+# Mantener resultados cuantitativos y manifests en el repositorio
+!datos/manifest.csv
+!salidas/*.csv
+!salidas/*.json

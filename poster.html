@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Póster académico · DanzaEval</title>
+<style>
+  @page { size: A0 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #18231f; background: #e9efec; }
+  main { width: 100vw; min-height: 100vh; padding: 2.2rem; background: white; }
+  header { border-bottom: 10px solid #237a57; padding-bottom: 1rem; display: flex; justify-content: space-between; }
+  h1 { color: #17573f; font-size: 4rem; margin: 0; }
+  h2 { color: #17573f; font-size: 2rem; border-left: 8px solid #62b892; padding-left: .7rem; }
+  p, li { font-size: 1.35rem; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  section { background: #f5f8f6; border: 1px solid #c9d8d0; border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1.2rem; }
+  .pipeline div { background: #dcefe5; padding: .8rem; margin: .45rem; text-align: center; border-radius: 8px; font-size: 1.25rem; }
+  .flecha { background: transparent !important; padding: 0 !important; margin: 0 !important; color: #237a57; }
+  .pendiente { border: 3px dashed #bc771d; background: #fff8e8; color: #704306; padding: 1rem; font-size: 1.35rem; }
+  .metricas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+  .metricas div { background: white; border: 1px solid #aaa; padding: 1rem; text-align: center; font-size: 1.5rem; }
+  .evidencia { width: 100%; background: white; border: 1px solid #c9d8d0; margin: .5rem 0; }
+  footer { display: flex; justify-content: space-between; color: #53655c; font-size: 1.15rem; }
+  @media print { main { width: 100%; height: 100%; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>DanzaEval</h1>
+    <p>Reconocimiento y evaluación de movimientos de danza mediante visión computacional</p>
+  </div>
+  <div><p><strong>Equipo 6</strong><br>Anabel Satizabal Alvarez · Fabián López<br>Procesamiento Digital de Imágenes · 2026-2</p></div>
+</header>
+<div class="grid">
+  <div>
+    <section>
+      <h2>Problemática</h2>
+      <p>La observación manual dificulta evaluar muchas ejecuciones con un criterio objetivo y repetible, y ofrecer retroalimentación precisa sobre las partes del cuerpo que deben corregirse.</p>
+    </section>
+    <section>
+      <h2>Objetivo</h2>
+      <p>Desarrollar un sistema que reconozca <strong>giro, salto y paso lateral</strong>, compare al estudiante con la referencia del profesor y presente similitud global y por parte del cuerpo en una interfaz local.</p>
+    </section>
+    <section>
+      <h2>Datos</h2>
+      <p>Dataset propio de videos MP4/MOV de 5–10 s, cuerpo completo y una persona por cuadro. Separación de entrenamiento, validación y prueba <strong>por persona</strong>.</p>
+      <p><strong>Dataset actual:</strong> 27 videos de 3 personas, 9 por movimiento. Train: persona_03 (100 fotogramas); validación: persona_01 (114); prueba: persona_02 (115).</p>
+      <p class="pendiente"><strong>Pendiente:</strong> agregar enlace compartido del dataset y ejemplos visuales. Once clips cortos se admitieron solo para entrenamiento; esta es una limitación del estudio.</p>
+    </section>
+    <section>
+      <h2>Interacción</h2>
+      <ol><li>Cargar o grabar al estudiante.</li><li>Analizar.</li><li>Revisar movimiento, confianza, similitud y video comparativo.</li><li>Aprobar, pedir repetición o comentar.</li><li>Consultar historial y exportar reporte.</li></ol>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Arquitectura y metodología</h2>
+      <div class="pipeline">
+        <div>01 · Video del estudiante</div><div class="flecha">↓</div>
+        <div>02 · Validación y preprocesamiento<br>CNN: 2 fps · 160 × 160 | Pose: 10 fps</div><div class="flecha">↓</div>
+        <div>03a · MediaPipe Pose: 33 puntos × 4 valores<br>03b · CNN PyTorch: probabilidades de 3 movimientos</div><div class="flecha">↓</div>
+        <div>04 · Promedio de probabilidades + ángulos corporales<br>Alineación temporal + similitud con la referencia</div><div class="flecha">↓</div>
+        <div>05 · GUI Streamlit + JSON</div><div class="flecha">↓</div>
+        <div>06 · Decisión del profesor + historial CSV + reporte</div>
+      </div>
+    </section>
+    <section>
+      <h2>Entrenamiento</h2>
+      <p>CNN con cinco bloques convolucionales, BatchNorm, global average pooling y Dropout. Experimentos: base, Dropout, L1, L2, Data Augmentation, Early Stopping y combinación. Selección por F1 macro de validación a nivel de video y evaluación final con personas no vistas.</p>
+      <p><strong>Similitud angular:</strong> 100 × max(0, 1 − diferencia / 90°), agregada en brazos, piernas y tronco.</p>
+    </section>
+    <section>
+      <h2>Evidencia visual</h2>
+      <img class="evidencia" src="salidas/ejemplos_movimientos.png" alt="Ejemplos reales de giro, salto y paso lateral">
+      <img class="evidencia" src="salidas/prueba_integral_giro.png" alt="Comparación real de giro con esqueletos">
+      <p>Prueba integral de giro: confianza 73,3 %, similitud global 87,6 %; brazos 74,7 %, piernas 90,9 % y tronco 97,1 %. El sistema sugirió corregir brazos.</p>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Resultados</h2>
+      <div class="metricas"><div>Accuracy test<br><strong>66,7 %</strong></div><div>F1 macro test<br><strong>55,6 %</strong></div><div>F1 macro val<br><strong>88,6 %</strong></div></div>
+      <p>Modelo seleccionado: <strong>7. Combinado</strong> (25 épocas). En 9 videos de una persona no vista: recall de giro 100 %, paso lateral 100 % y salto 0 %. Los tres saltos se confundieron con paso lateral.</p>
+      <img class="evidencia" src="salidas/matriz_confusion.png" alt="Matriz de confusión real por video">
+      <img class="evidencia" src="salidas/resultados_experimentos.png" alt="Comparación de experimentos en validación">
+      <p>La referencia real de giro permitió verificar el pipeline completo, incluidos el JSON y el video lado a lado con esqueletos.</p>
+    </section>
+    <section>
+      <h2>Limitaciones</h2>
+      <ul><li>Generalización condicionada por cantidad y diversidad de participantes.</li><li>Sensibilidad a oclusiones, iluminación y cuerpo fuera del cuadro.</li><li>Comparación basada en ángulos 2D y alineación temporal.</li><li>La decisión final pertenece al profesor, especialmente con confianza baja.</li></ul>
+    </section>
+    <section>
+      <h2>Conclusiones</h2>
+      <p>El sistema integra video, pose, CNN, comparación, GUI e historial. Reconoció giro y paso lateral en la persona de prueba, pero <strong>no reconoció el salto</strong>: el prototipo es funcional, aunque todavía no es confiable para evaluar automáticamente ese movimiento.</p>
+      <p>Se requieren más personas y repeticiones, especialmente saltos completos de 5–10 s, antes de mejorar arquitectura o épocas.</p>
+    </section>
+    <section>
+      <h2>Trabajo futuro</h2>
+      <p>Ampliar el dataset, validar los umbrales con docentes, evaluar comparación temporal más flexible e incorporar nuevos movimientos después de medir su desempeño.</p>
+    </section>
+  </div>
+</div>
+<footer><span>Universidad Autónoma de Occidente · Macroproyecto Análisis de la Expresión Humana en el Arte y la Cultura</span><span>Repositorio: <strong>AGREGAR URL DE GITHUB</strong></span></footer>
+</main>
+</body>
+</html>

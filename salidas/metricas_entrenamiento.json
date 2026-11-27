@@ -1,0 +1,37 @@
+{
+  "modelo_seleccionado": "7. Combinado",
+  "criterio_seleccion": "mayor Val F1 macro por video; desempate por Val Accuracy",
+  "unidad_evaluacion_principal": "video; promedio de probabilidades de sus fotogramas",
+  "test_accuracy": 0.6666666666666666,
+  "test_f1_macro": 0.5555555555555555,
+  "recall_por_clase": {
+    "giro": 1.0,
+    "salto": 0.0,
+    "paso_lateral": 1.0
+  },
+  "matriz_confusion": [
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      3
+    ]
+  ],
+  "test_fotogramas": {
+    "loss": 0.8630331231200177,
+    "accuracy": 0.6782608695652174,
+    "f1_macro": 0.583491611269389
+  },
+  "personas_test": [
+    "persona_02"
+  ]
+}

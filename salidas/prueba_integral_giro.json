@@ -1,0 +1,35 @@
+{
+  "estudiante": "Prueba integral persona_02",
+  "movimiento": "giro",
+  "confianza": 0.7327,
+  "similitud_global": 87.6,
+  "similitud_partes": {
+    "brazos": 74.7,
+    "piernas": 90.9,
+    "tronco": 97.1
+  },
+  "partes_a_corregir": [
+    "brazos"
+  ],
+  "detalle_articulaciones": {
+    "codo_izquierdo": 75.9,
+    "codo_derecho": 85.2,
+    "hombro_izquierdo": 68.0,
+    "hombro_derecho": 69.7,
+    "cadera_izquierda": 93.4,
+    "cadera_derecha": 91.0,
+    "rodilla_izquierda": 91.5,
+    "rodilla_derecha": 88.0,
+    "inclinacion_tronco": 97.1
+  },
+  "alertas": [],
+  "video_comparacion": "salidas/evaluacion_d182c841eefa.mp4",
+  "probabilidades": {
+    "giro": 0.7327,
+    "salto": 0.1,
+    "paso_lateral": 0.1673
+  },
+  "duracion_video": 6.43,
+  "revision_manual": false,
+  "fecha_analisis": "2026-11-27T03:31:07.064513+00:00"
+}
