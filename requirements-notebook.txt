@@ -1,0 +1,9 @@
+-r requirements.txt
+torchvision==0.20.1+cpu
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+tqdm>=4.66,<5
+jupyterlab>=4,<5
+nbclient>=0.10,<1
+ipykernel>=6.29,<8

@@ -6,6 +6,8 @@ Sistema local de visión computacional para apoyar la evaluación de **giro, sal
 
 **Asignatura:** Procesamiento Digital de Imágenes · Universidad Autónoma de Occidente · 2026-2
 
+**Repositorio:** https://github.com/fabianlopezar/pf-pdi
+
 **Macroproyecto:** Análisis de la Expresión Humana en el Arte y la Cultura
 
 ## 1. Problemática y justificación
@@ -131,18 +133,14 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Para una instalación CPU más liviana de PyTorch, instala primero la variante oficial CPU y después las demás dependencias:
-
-```powershell
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
-```
+`requirements.txt` contiene solo las dependencias necesarias para ejecutar la GUI y fija PyTorch CPU mediante el índice oficial de PyTorch. Las dependencias adicionales de entrenamiento están separadas en `requirements-notebook.txt`. Para Streamlit Cloud, `packages.txt` instala las bibliotecas Linux que requiere OpenCV.
 
 ## 7. Entrenamiento
 
 Desde la raíz del proyecto:
 
 ```powershell
+pip install -r requirements-notebook.txt
 python scripts/preparar_manifest.py
 jupyter lab "Parcial2_Danza_CNN(1).ipynb"
 ```
@@ -259,5 +257,11 @@ La mejora prioritaria no es aumentar épocas, sino incorporar más personas y re
 - [x] Resultados y conclusiones obtenidos con datos reales.
 - [ ] Póster final: abrir `poster.html`, reemplazar los campos pendientes e imprimir a PDF.
 - [ ] Sustentación: usar `guion_sustentacion.md` y realizar la demostración en vivo.
+
+## 13. Despliegue en Streamlit Community Cloud
+
+La aplicación no es una función serverless de Vercel; debe ejecutarse como un proceso Streamlit persistente. En Streamlit Community Cloud usa el repositorio `fabianlopezar/pf-pdi`, rama `main`, archivo `app.py` y **Python 3.12**. El servicio instala `requirements.txt` y las bibliotecas Linux de `packages.txt` automáticamente.
+
+Después del despliegue registra nuevamente las tres referencias del profesor. Los videos, referencias e historial usan almacenamiento temporal y pueden perderse al reiniciar la aplicación; para producción se requiere almacenamiento externo.
 
 Documentos de origen: `Equipo6_Definicion_Sistema_DanzaEval(2).docx` y `Rubrica proyecto final PDI 2026-2.pdf`.
